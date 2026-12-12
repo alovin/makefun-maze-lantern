@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Cartographer — a maze you map as you walk</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div id="brand">
+      <h1>🏮 Lantern Cartographer</h1>
+      <p>Chart the flooded ink-maze. Find the brass keys, keep the lamp lit, reach the golden gate.</p>
+    </div>
+    <div id="chips">
+      <span class="chip">Level <b id="hud-level">1</b></span>
+      <span class="chip">⏱ <b id="hud-time">0:00</b></span>
+      <span class="chip">👣 <b id="hud-steps">0</b> steps</span>
+      <span class="chip">🗝 <b id="hud-keys">0/1</b></span>
+      <span class="chip">🗺 <b id="hud-mapped">0%</b> mapped</span>
+      <span class="chip">★ <b id="hud-score">0</b></span>
+    </div>
+    <div id="oil-wrap" title="Lamp oil — every step and every second burns a little">
+      <span>🪔 Lamp oil</span>
+      <div id="oil-bar"><div id="oil-fill"></div></div>
+      <b id="hud-oil">100</b>
+    </div>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="920" height="620"></canvas>
+      <div id="overlay" hidden>
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-text"></p>
+        <button id="overlay-btn" type="button"></button>
+      </div>
+    </div>
+
+    <aside id="side">
+      <h2>Your chart <span id="chart-note">fills as you walk</span></h2>
+      <canvas id="minimap" width="300" height="300"></canvas>
+      <ul id="legend">
+        <li><i class="sw you"></i> you, with the lantern</li>
+        <li><i class="sw gate"></i> golden gate — the way out</li>
+        <li><i class="sw key"></i> brass key (the gate needs them all)</li>
+        <li><i class="sw oil"></i> oil flask · <i class="sw torch"></i> wall torch</li>
+        <li><i class="sw seen"></i> charted corridor</li>
+      </ul>
+      <div id="buttons">
+        <button id="btn-hint" type="button">🧭 Compass hint <small>(H · 8 oil)</small></button>
+        <button id="btn-restart" type="button">↺ Restart level <small>(R)</small></button>
+        <button id="btn-pause" type="button">⏸ Pause <small>(P)</small></button>
+        <button id="btn-sound" type="button">🔊 Sound <small>(M)</small></button>
+      </div>
+      <p id="message" role="status"></p>
+      <div id="help">
+        <h3>How to play</h3>
+        <p><b>WASD / arrow keys</b> walk · <b>click a corridor</b> and you will walk there ·
+        <b>Shift</b> hurry (burns oil faster). Dead ends cost oil, so chart wisely:
+        flasks and torches refill the lamp, and each new level is larger, darker
+        and locked with more keys.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
